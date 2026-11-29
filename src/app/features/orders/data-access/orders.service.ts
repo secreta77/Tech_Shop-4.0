@@ -9,12 +9,12 @@ export class OrdersService {
   private readonly authService = inject(AuthService)
   private _lastOrder = signal<Order|null>(null)
 
-readonly LastOrder = this._lastOrder.asReadonly()
+readonly lastOrder = this._lastOrder.asReadonly()
 
 
 constructor(){
   effect(()=>{
-    if(!this.authService.isLoggedIn){
+    if(!this.authService.isLoggedIn()){
       this._lastOrder.set(null)
     }
   })

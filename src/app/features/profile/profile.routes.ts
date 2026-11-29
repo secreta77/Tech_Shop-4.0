@@ -26,6 +26,13 @@ export const PROFILE_ROUTES: Routes = [
         path: 'settings',
         loadComponent: () => import('./pages/settings/settings').then((m) => m.Settings),
       },
+      {
+        path: 'order-success',
+        loadComponent: () =>
+          import('../orders/pages/order-success/order-success').then((m) => m.OrderSuccess),
+      },
     ],
+
   },
+
 ];

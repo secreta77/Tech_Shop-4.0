@@ -1,0 +1,28 @@
+@if (order(); as order) {
+    <section class="success">
+      <div class="success__icon">
+        <i class="bi bi-check-lg"></i>
+      </div>
+      <h1 class="success__title">Thank you for your order!</h1>
+      <p class="success__text">Your order has been placed successfully. Here is what you bought.</p>
+  
+      <app-order-summary [order]="order" />
+  
+      <div class="success__actions">
+        <a class="success__button success__button--primary" routerLink="/shop">Continue shopping</a>
+        <a class="success__button" routerLink="/profile">Back to profile</a>
+      </div>
+    </section>
+  } @else {
+    <section class="success">
+      <div class="success__icon success__icon--empty">
+        <i class="bi bi-bag"></i>
+      </div>
+      <h1 class="success__title">No recent order</h1>
+      <p class="success__text">When you place an order, its details will appear here.</p>
+  
+      <div class="success__actions">
+        <a class="success__button success__button--primary" routerLink="/shop">Go to shop</a>
+      </div>
+    </section>
+  }

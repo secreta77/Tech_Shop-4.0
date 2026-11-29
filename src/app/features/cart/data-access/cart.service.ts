@@ -9,6 +9,8 @@ import { Paginated } from '../../../core/models/paginated.model';
 import { CartItem } from '../models/cart-item.model';
 import { ToastService } from '../../../core/services/toast.service';
 import { Router } from '@angular/router';
+import { OrdersService } from '../../orders/data-access/orders.service';
+import { Order } from '../../orders/models/order.model';
 
 @Injectable({
   providedIn: 'root',
@@ -23,6 +25,7 @@ export class CartService {
   private readonly reloadKey = signal(0);
   private readonly checkoutClicked = new Subject<void>()
   readonly checkingOut = signal(false)
+  private readonly orderService = inject(OrdersService)
 
 
 
