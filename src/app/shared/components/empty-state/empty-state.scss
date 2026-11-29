@@ -1,0 +1,48 @@
+@use '../../../../styles/variables' as *;
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1.5rem;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  text-align: center;
+}
+
+.empty__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: $color-bg;
+  color: $color-text-muted;
+  font-size: 2rem;
+}
+
+.empty__title {
+  margin: 0;
+  color: $color-dark;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.empty__text {
+  margin: 0;
+  max-width: 28rem;
+  color: $color-text;
+}
+
+.empty__button {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: $radius-md;
+  background: $color-primary;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}

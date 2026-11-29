@@ -11,6 +11,7 @@ import { ShopFilters } from '../../components/shop-filters/shop-filters';
 import { CartService } from '../../../cart/data-access/cart.service';
 import { FavoritesService } from '../../../favorites/data-access/favorites.service';
 import { ToastService } from '../../../../core/services/toast.service';
+import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
 
 
 const SORT_OPTIONS = [
@@ -24,7 +25,7 @@ const SORT_OPTIONS = [
 
 @Component({
   selector: 'app-shop',
-  imports: [ProductCard, Pagination,ShopFilters],
+  imports: [ProductCard, Pagination,ShopFilters,EmptyState],
   templateUrl: './shop.html',
   styleUrl: './shop.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

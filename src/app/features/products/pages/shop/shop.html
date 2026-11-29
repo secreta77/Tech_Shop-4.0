@@ -7,21 +7,21 @@
 
 <section class="container shop-layout">
   <app-shop-filters
-  [categories]="categories()"
-  [selectedCategory]="categoryId()"
-  [minRating]="minRating()"
-  [minPrice]="minPrice()"
-  [maxPrice]="maxPrice()"
-  [brand]="brand()"
-  [inStock]="inStock()"
-  (categoryChange)="filterChange({ category: $event })"
-  (ratingChange)="filterChange({ rating: $event })"
-  (minPriceChange)="filterChange({ minPrice: $event })"
-  (maxPriceChange)="filterChange({ maxPrice: $event })"
-  (brandChange)="filterChange({ brand: $event })"
-  (inStockChange)="filterChange({ inStock: $event || null })"
-  (cleared)="clearFilters()"
-/>
+    [categories]="categories()"
+    [selectedCategory]="categoryId()"
+    [minRating]="minRating()"
+    [minPrice]="minPrice()"
+    [maxPrice]="maxPrice()"
+    [brand]="brand()"
+    [inStock]="inStock()"
+    (categoryChange)="filterChange({ category: $event })"
+    (ratingChange)="filterChange({ rating: $event })"
+    (minPriceChange)="filterChange({ minPrice: $event })"
+    (maxPriceChange)="filterChange({ maxPrice: $event })"
+    (brandChange)="filterChange({ brand: $event })"
+    (inStockChange)="filterChange({ inStock: $event || null })"
+    (cleared)="clearFilters()"
+  />
 
   <div class="shop-results">
     <div class="shop-toolbar">
@@ -58,26 +58,41 @@
       </div>
     }
 
-    <div class="shop__grid" [class.shop__grid--loading]="loading()">
-      @if (loading() && products().length === 0) {
-        @for (item of skeletons; track $index) {
-          <div class="skeleton"></div>
+    @if (!loading() && products().length === 0) {
+      <app-empty-state
+        icon="bi-search"
+        title="No products found"
+        text="We couldn't find anything that matches your filters. Try changing them or start over."
+        actionLabel="Clear filters"
+        (action)="clearFilters()"
+      />
+    } @else {
+      <div class="shop__grid" [class.shop__grid--loading]="loading()">
+        @if (loading() && products().length === 0) {
+          @for (item of skeletons; track $index) {
+            <div class="skeleton"></div>
+          }
         }
-      }
 
-      @for (product of products(); track product.id; let isFirst = $first) {
-        <app-product-card [product]="product" [priority]="isFirst" [favorite]="favoriteIds().has(product.id)"
-          (addToCart)="addToCart($event)"
-          (favoriteToggle)="toggleFavorite($event)" />
-      }
-    </div>
-
-    <app-pagination
-      [currentPage]="page()"
-      [totalPages]="totalPages()"
-      [pageSize]="pageSize()"
-      (pageChange)="changePage($event)"
-      (pageSizeChange)="changePageSize($event)"
-    />
+        @for (product of products(); track product.id; let isFirst = $first) {
+          <app-product-card
+            [product]="product"
+            [priority]="isFirst"
+            [favorite]="favoriteIds().has(product.id)"
+            (addToCart)="addToCart($event)"
+            (favoriteToggle)="toggleFavorite($event)"
+          />
+        }
+      </div>
+    }
+    @if (products().length) {
+      <app-pagination
+        [currentPage]="page()"
+        [totalPages]="totalPages()"
+        [pageSize]="pageSize()"
+        (pageChange)="changePage($event)"
+        (pageSizeChange)="changePageSize($event)"
+      />
+    }
   </div>
 </section>

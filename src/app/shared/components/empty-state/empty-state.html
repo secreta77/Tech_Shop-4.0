@@ -1,0 +1,12 @@
+<div class="empty">
+    <div class="empty__icon">
+      <i [class]="'bi ' + icon()"></i>
+    </div>
+    <h2 class="empty__title">{{ title() }}</h2>
+    @if (text()) {
+      <p class="empty__text">{{ text() }}</p>
+    }
+    @if (actionLabel()) {
+      <button type="button" class="empty__button" (click)="action.emit()">{{ actionLabel() }}</button>
+    }
+  </div>
