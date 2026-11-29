@@ -1,0 +1,40 @@
+<section class="order">
+  <header class="order__head">
+    <div>
+      <p class="order__label">Order number</p>
+      <p class="order__id">{{ order().id }}</p>
+    </div>
+    <div class="order__date">
+      <p class="order__label">Placed on</p>
+      <p>{{ order().createdAt | date: 'medium' }}</p>
+    </div>
+  </header>
+
+  <ul class="order__list">
+    @for (item of order().items; track item.productId) {
+      <li class="item">
+        <div class="item__image">
+          <img [ngSrc]="item.imageUrl" [alt]="item.name" fill />
+        </div>
+
+        <div class="item__info">
+          <p class="item__name">{{ item.name }}</p>
+          <p class="item__brand">{{ item.brand }}</p>
+          <p class="item__qty">{{ item.quantity }} × ${{ item.price | number: '1.0-0' }}</p>
+        </div>
+
+        <p class="item__total">${{ item.totalPrice | number: '1.0-0' }}</p>
+      </li>
+    }
+  </ul>
+
+  <footer class="order__foot">
+    <span>Shipping</span>
+    <span class="order__free">FREE</span>
+  </footer>
+
+  <div class="order__total">
+    <span>Total</span>
+    <span>USD {{ order().total | number: '1.0-0' }}</span>
+  </div>
+</section>
