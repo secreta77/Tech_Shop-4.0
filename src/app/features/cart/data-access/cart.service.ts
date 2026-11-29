@@ -52,22 +52,44 @@ export class CartService {
   constructor(){
     this.checkoutClicked.pipe(
       exhaustMap(()=>{
+        const items = this.items()
+        if(items.length === 0){
+          return EMPTY
+        }
+        const order = this.buildOrder(items)
         this.checkingOut.set(true)
         return this.placeOrder().pipe(
+          map(()=>order),
           catchError(()=>EMPTY),
           finalize(()=>this.checkingOut.set(false))
-
         )
       }),
       takeUntilDestroyed()
     )
-    .subscribe(()=>{
+    .subscribe((order)=>{
+      this.orderService.save(order)
       this.toastService.success('Checkout successfully!')
       this.reload()
+      this.router.navigate(['/profile/order-success'])
     })
   }
 
-
+  private buildOrder(items:CartItem[]):Order{
+    return {
+      id:`ORD-${Date.now().toString(36).toUpperCase()}`,
+      createdAt:new Date().toISOString(),
+      items:items.map((item)=>({
+        productId:item.product.id,
+        name:item.product.name,
+        brand:item.product.brand,
+        imageUrl:item.product.imageUrl,
+        price:item.price,
+        quantity:item.quantity,
+        totalPrice:item.totalPrice,
+      })),
+      total:items.reduce((sum,item)=>sum+item.totalPrice,0),
+    }
+  }
 
   reload(): void {
     this.reloadKey.update((key) => key + 1);

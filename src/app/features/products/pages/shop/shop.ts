@@ -10,6 +10,7 @@ import { ProductQuery } from '../../models/product-query.model';
 import { ShopFilters } from '../../components/shop-filters/shop-filters';
 import { CartService } from '../../../cart/data-access/cart.service';
 import { FavoritesService } from '../../../favorites/data-access/favorites.service';
+import { ToastService } from '../../../../core/services/toast.service';
 
 
 const SORT_OPTIONS = [
@@ -36,6 +37,7 @@ export class Shop {
   private readonly cartService = inject(CartService);
   private readonly favoritesService = inject(FavoritesService);
   protected readonly favoriteIds = this.favoritesService.ids;
+  private readonly ToastService  = inject(ToastService)
 
   private readonly params = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
@@ -87,7 +89,12 @@ export class Shop {
       switchMap((query) =>
         this.productsService.getFiltered(query).pipe(catchError(() => of(null))),
       ),
-      tap(() => this.loading.set(false)),
+      tap((result)=>{
+        this.loading.set(false)
+        if(result && result.items.length === 0 && this.activeFilters().length>0){
+          this.ToastService.error('No products found. Try changing or clearing your filters.');
+        }
+      })
     ),
     { initialValue: null },
   );
