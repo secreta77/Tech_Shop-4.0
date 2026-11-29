@@ -70,3 +70,10 @@ export class InstallService {
       : 'In the menu bar choose File, then "Add to Dock"';
   }
 }
+
+
+
+
+
+
+
