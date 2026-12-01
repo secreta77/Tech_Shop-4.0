@@ -5,7 +5,7 @@ import { Injectable, signal } from '@angular/core';
 })
 export class ConnectionService {
   private readonly _offline = signal(!navigator.onLine);
-
+  
   readonly offline = this._offline.asReadonly();
 
   constructor() {
