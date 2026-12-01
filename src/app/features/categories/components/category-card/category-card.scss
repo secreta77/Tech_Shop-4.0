@@ -12,6 +12,8 @@
   border: 1px solid $color-border;
   border-radius: $radius-lg;
   background-color: $color-surface;
+  text-decoration: none;
+  color: inherit;
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
@@ -36,7 +38,7 @@ img {
   overflow-wrap: anywhere;
 }
 
-h3 {
+h2 {
   color: $color-dark;
   font-size: 1.05rem;
   font-weight: 600;

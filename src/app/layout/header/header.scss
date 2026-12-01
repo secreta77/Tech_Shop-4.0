@@ -1,10 +1,14 @@
 @use '../../../styles/variables' as *;
 
-.header {
-  view-transition-name: site-header;
+:host {
+  display: block;
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+.header {
+  view-transition-name: site-header;
   background-color: $color-surface;
   border-bottom: 1px solid $color-border;
 }
